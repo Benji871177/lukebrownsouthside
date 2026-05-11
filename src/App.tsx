@@ -49,8 +49,24 @@ export default function App() {
         status: 'new',
         createdAt: serverTimestamp(),
       });
+
+      // Construct WhatsApp message
+      const phoneNumber = '27716600638'; // Luke Brown's number
+      const text = encodeURIComponent(
+        `Hi! I am interested in the service.\n\n` +
+        `*Name:* ${data.name}\n` +
+        `*Phone:* ${data.phone}\n` +
+        `${data.email ? `*Email:* ${data.email}\n` : ''}` +
+        `*Inquiry Details:* ${data.message}`
+      );
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${text}`;
+
       setIsSubmitted(true);
       reset();
+      
+      // Open WhatsApp in a new tab
+      window.open(whatsappUrl, '_blank');
+      
       setTimeout(() => setIsSubmitted(false), 5000);
     } catch (error) {
       console.error("Submission error:", error);
@@ -466,6 +482,22 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Floating WhatsApp Button */}
+      <motion.a
+        href="https://wa.me/27716600638?text=Hi%21%20I%20am%20interested%20in%20your%20services."
+        target="_blank"
+        rel="noopener noreferrer"
+        initial={{ scale: 0, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        whileHover={{ scale: 1.1 }}
+        className="fixed bottom-8 right-8 z-[60] bg-[#25D366] text-white p-4 rounded-full shadow-2xl shadow-green-500/20 flex items-center justify-center group"
+      >
+        <Phone className="w-6 h-6" />
+        <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-3 transition-all duration-300 font-bold whitespace-nowrap">
+          WhatsApp Us
+        </span>
+      </motion.a>
     </div>
   );
 }
