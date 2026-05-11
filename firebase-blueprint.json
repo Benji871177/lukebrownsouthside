@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Customer Inquiry",
+      "description": "Details from the lead contact form regarding home safety services.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the customer" },
+        "email": { "type": "string", "description": "Contact email" },
+        "phone": { "type": "string", "description": "Contact phone number" },
+        "message": { "type": "string", "description": "Inquiry details" },
+        "status": { "type": "string", "enum": ["new", "contacted", "closed"], "description": "Internal status of the lead" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of inquiry" }
+      },
+      "required": ["name", "phone", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Store for customer leads and inquiries."
+    }
+  }
+}
